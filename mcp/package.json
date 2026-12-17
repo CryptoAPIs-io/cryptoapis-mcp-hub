@@ -1,6 +1,6 @@
 {
   "name": "@cryptoapis-io/mcp",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Combined Crypto APIs MCP server — address history, block data, market data, broadcast, transactions, fees, HD wallets, and more, in one process",
   "license": "MIT",
   "author": "Crypto APIs, Inc.",
@@ -45,7 +45,7 @@
     "@cryptoapis-io/mcp-contracts": "0.5.0",
     "@cryptoapis-io/mcp-hd-wallet": "0.5.1",
     "@cryptoapis-io/mcp-market-data": "0.5.0",
-    "@cryptoapis-io/mcp-prepare-transactions": "0.6.1",
+    "@cryptoapis-io/mcp-prepare-transactions": "0.7.0",
     "@cryptoapis-io/mcp-shared": "0.5.0",
     "@cryptoapis-io/mcp-simulate": "0.5.1",
     "@cryptoapis-io/mcp-transactions-data": "0.5.0",
