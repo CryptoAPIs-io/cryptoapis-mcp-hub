@@ -1,5 +1,15 @@
 # @cryptoapis-io/mcp
 
+## 0.6.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @cryptoapis-io/mcp-prepare-transactions@0.6.1
+  - @cryptoapis-io/mcp-hd-wallet@0.5.1
+  - @cryptoapis-io/mcp-simulate@0.5.1
+  - @cryptoapis-io/mcp-blockchain-fees@0.6.1
+
 ## 0.6.0
 
 ### Minor Changes
