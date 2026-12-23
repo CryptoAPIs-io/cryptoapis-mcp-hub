@@ -10,7 +10,7 @@ import {
     EXPECTED_WRITE_TOOLS,
 } from "./fixtures.js";
 
-test("stdio tools/list matches the 60-name fixture exactly", { timeout: SPAWN_TEST_TIMEOUT_MS }, async (t) => {
+test("stdio tools/list matches the 61-name fixture exactly", { timeout: SPAWN_TEST_TIMEOUT_MS }, async (t) => {
     const client = await connectStdio(["--api-key", "test-key"], undefined, process.execPath, t.signal);
     try {
         const { tools } = await client.listTools();

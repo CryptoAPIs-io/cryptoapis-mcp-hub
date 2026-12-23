@@ -15,6 +15,7 @@ export const EXPECTED_TOOL_NAMES: readonly string[] = [
     "address_latest__utxo_address_latest",
     "address_latest__xrp_address_latest",
     "aml__aml",
+    "aml__kyt",
     "aml__system_info",
     "block_data__evm_block_data",
     "block_data__system_info",
@@ -103,6 +104,7 @@ export const EXPECTED_PRODUCT_IDS: readonly string[] = [
 /** Tools that can delete account state or make an irreversible change: destructiveHint true. */
 export const EXPECTED_DESTRUCTIVE_TOOLS: readonly string[] = [
     "address_history__manage_address",
+    "aml__kyt",
     "blockchain_events__blockchain_events_manage",
     "broadcast__broadcast_signed_transaction",
     "hd_wallet__manage_hd_wallet",

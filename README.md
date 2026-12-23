@@ -43,7 +43,7 @@ Use this when you need HTTP transport without running your own server (e.g. with
 |---------|-----|--------|-------------|
 | `@cryptoapis-io/mcp` | [npm](https://www.npmjs.com/package/@cryptoapis-io/mcp) | [GitHub](https://github.com/CryptoAPIs-io/cryptoapis-mcp-hub/tree/main/mcp) | Combined server — bundles the 14 non-signing products below into one process |
 | `@cryptoapis-io/mcp-address-latest` | [npm](https://www.npmjs.com/package/@cryptoapis-io/mcp-address-latest) | [GitHub](https://github.com/CryptoAPIs-io/cryptoapis-mcp-address-latest) | Current balance and state for EVM, UTXO, Solana, XRP, Kaspa addresses |
-| `@cryptoapis-io/mcp-aml` | [npm](https://www.npmjs.com/package/@cryptoapis-io/mcp-aml) | [GitHub](https://github.com/CryptoAPIs-io/cryptoapis-mcp-aml) | AML address verification and transaction screening |
+| `@cryptoapis-io/mcp-aml` | [npm](https://www.npmjs.com/package/@cryptoapis-io/mcp-aml) | [GitHub](https://github.com/CryptoAPIs-io/cryptoapis-mcp-aml) | AML address verification, transaction screening, and KYT transfer/withdrawal monitoring |
 | `@cryptoapis-io/mcp-address-history` | [npm](https://www.npmjs.com/package/@cryptoapis-io/mcp-address-history) | [GitHub](https://github.com/CryptoAPIs-io/cryptoapis-mcp-address-history) | Full transaction and token history for synced addresses |
 | `@cryptoapis-io/mcp-block-data` | [npm](https://www.npmjs.com/package/@cryptoapis-io/mcp-block-data) | [GitHub](https://github.com/CryptoAPIs-io/cryptoapis-mcp-block-data) | Block details by height or hash (EVM, UTXO, XRP) |
 | `@cryptoapis-io/mcp-blockchain-events` | [npm](https://www.npmjs.com/package/@cryptoapis-io/mcp-blockchain-events) | [GitHub](https://github.com/CryptoAPIs-io/cryptoapis-mcp-blockchain-events) | Webhook subscriptions for on-chain events |
@@ -197,32 +197,32 @@ There is also a dedicated [n8n community node](https://www.npmjs.com/package/@cr
 
 ## CLI Arguments
 
-All servers support these arguments:
+The 14 product servers that load the shared config, plus the umbrella `@cryptoapis-io/mcp`, support these arguments:
 
 | Argument | Description | Default |
 |----------|-------------|---------|
 | `--api-key` | Crypto APIs API key | `CRYPTOAPIS_API_KEY` env var |
 | `--transport` | Transport type: `stdio` or `http` | `stdio` |
-| `--host` | HTTP host (use `0.0.0.0` to accept remote connections — requires an auth token with `--api-key`) | `127.0.0.1` |
+| `--host` | HTTP host (use `0.0.0.0` to accept remote connections — requires an auth token when a startup key is set via `--api-key` or `CRYPTOAPIS_API_KEY`) | `127.0.0.1` |
 | `--auth-token` | Bearer token callers must send (`Authorization: Bearer <token>`); prefer the env var | `MCP_AUTH_TOKEN` env var |
 | `--allowed-hosts` | Comma-separated `Host` header allowlist for non-loopback binds | — |
 | `--port` | HTTP port | `3000` |
 | `--path` | HTTP path | `/mcp` |
 | `--stateless` | Enable stateless HTTP mode | `false` |
 
-**Exception:** `@cryptoapis-io/mcp-signer` only supports stdio (no HTTP transport) since it handles private keys locally.
+**Exception:** `@cryptoapis-io/mcp-signer`, `@cryptoapis-io/mcp-x402-pay`, and `@cryptoapis-io/mcp-x402-accept` only support stdio (no HTTP transport, no `--api-key`/`--transport`/`--port` etc. flags) — the first two hold a private key locally, and `mcp-x402-accept` takes its own `--config <path>` flag instead.
 
 ### HTTP API Key Modes
 
 When using HTTP transport, the server supports two API key modes:
 
-**Fixed key (single-tenant)** — start with `--api-key`. The key is used for all requests and any `x-api-key` headers on incoming requests are ignored.
+**Fixed key (single-tenant)** — start with `--api-key` or with `CRYPTOAPIS_API_KEY` set in the environment. The key is used for all requests and any `x-api-key` headers on incoming requests are ignored.
 
 ```bash
 npx @cryptoapis-io/mcp-market-data --transport http --api-key YOUR_API_KEY
 ```
 
-**Per-request key (multi-tenant)** — start without `--api-key`. Each incoming HTTP request must include an `x-api-key` header with a valid Crypto APIs key. This enables hosting a single public MCP server that serves multiple users, each using their own API key.
+**Per-request key (multi-tenant)** — start without `--api-key` and without `CRYPTOAPIS_API_KEY` in the environment. Each incoming HTTP request must include an `x-api-key` header with a valid Crypto APIs key. This enables hosting a single public MCP server that serves multiple users, each using their own API key.
 
 ```bash
 # Start without API key
@@ -233,9 +233,9 @@ npx @cryptoapis-io/mcp-market-data --transport http
 
 | Scenario | API key source | `x-api-key` header |
 |----------|---------------|--------------------|
-| Stdio (always) | `--api-key` or `CRYPTOAPIS_API_KEY` env var (required) | N/A |
-| HTTP with `--api-key` | Startup key (fixed for all requests) | Ignored |
-| HTTP without `--api-key` | `x-api-key` request header (required) | Required |
+| Stdio (all servers except `mcp-signer`, `mcp-x402-pay`, `mcp-x402-accept`) | `--api-key` or `CRYPTOAPIS_API_KEY` env var (required) | N/A |
+| HTTP with a startup key (`--api-key` or `CRYPTOAPIS_API_KEY`) | Startup key (fixed for all requests) | Ignored |
+| HTTP with no startup key | `x-api-key` request header (required) | Required |
 
 ### Exposing the server beyond localhost
 

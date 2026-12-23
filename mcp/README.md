@@ -10,7 +10,7 @@ Every tool is named `<product>__<tool>` (e.g. `block_data__evm_block_data`):
 |---------|-------|
 | `address_history` | Manage synced addresses, full tx/token history (EVM, UTXO) |
 | `address_latest` | Current balance/state (EVM, UTXO, Solana, XRP, Kaspa) |
-| `aml` | AML address verification and transaction screening |
+| `aml` | AML address verification, transaction screening, and KYT transfer/withdrawal monitoring |
 | `block_data` | Block-level data (EVM, UTXO, XRP) |
 | `blockchain_events` | Webhook subscriptions — create and manage |
 | `blockchain_fees` | Fee recommendations and gas estimation (EVM, UTXO, XRP, Tezos, Solana) |
@@ -99,6 +99,15 @@ Add to `.vscode/mcp.json`:
 }
 ```
 
+## Environment variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `CRYPTOAPIS_API_KEY` | Crypto APIs API key — required at start-up for stdio transport unless `--api-key` is passed; for HTTP transport, it can instead be sent per-request as an `x-api-key` header when no start-up key is set | — |
+| `CRYPTOAPIS_AML_BASE_URL` | Base URL of the AML host the `aml` and `kyt` tools call | `https://aml.cryptoapis.io` |
+
+An invalid `CRYPTOAPIS_AML_BASE_URL` — one that doesn't start with `http://`/`https://` (case-insensitively), or does but still fails to parse as a URL (e.g. `https://ho st`), or contains a `?`/`#` anywhere, or contains an `@` (credentials such as `user:password@` are not allowed) — stops the server at start-up with an error naming the variable, even on a server instance that never calls the `aml` or `kyt` tool: this combined server and each of the 14 product servers loads the shared config at start-up (`mcp-signer`, `mcp-x402-pay` and `mcp-x402-accept` do not).
+
 ## Remote MCP Server
 
 Crypto APIs also hosts this same combined server over HTTP Streamable transport at
@@ -139,7 +148,7 @@ See [docs](https://developers.cryptoapis.io) for the full API reference.
 
 ## Important: API Key Required
 
-> **Warning:** Making requests without a valid API key — or with an incorrect one — may result in your IP being banned from the Crypto APIs ecosystem. Always ensure a valid API key is configured before starting the server.
+> **Warning:** Making requests without a valid API key — or with an incorrect one — may result in your IP being banned from the Crypto APIs ecosystem. Always ensure a valid API key is configured before starting the server, or sent with every request in HTTP per-request mode.
 
 ## License
 

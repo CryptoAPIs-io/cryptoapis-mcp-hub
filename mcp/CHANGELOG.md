@@ -1,5 +1,33 @@
 # @cryptoapis-io/mcp
 
+## 0.7.0
+
+### Minor Changes
+
+- The combined server now also serves `aml__kyt` (KYT transfer/withdrawal checks, source-of-funds traces, rules, alerts, webhook and customer data).
+
+### Patch Changes
+
+- Updated dependencies [477b166]
+- Updated dependencies
+- Updated dependencies [477b166]
+- Updated dependencies [477b166]
+  - @cryptoapis-io/mcp-shared@0.6.0
+  - @cryptoapis-io/mcp-aml@0.5.0
+  - @cryptoapis-io/mcp-address-history@0.5.1
+  - @cryptoapis-io/mcp-address-latest@0.5.1
+  - @cryptoapis-io/mcp-block-data@0.5.1
+  - @cryptoapis-io/mcp-blockchain-events@0.6.1
+  - @cryptoapis-io/mcp-blockchain-fees@0.6.2
+  - @cryptoapis-io/mcp-broadcast@0.6.1
+  - @cryptoapis-io/mcp-contracts@0.5.1
+  - @cryptoapis-io/mcp-hd-wallet@0.5.2
+  - @cryptoapis-io/mcp-market-data@0.5.1
+  - @cryptoapis-io/mcp-prepare-transactions@0.7.1
+  - @cryptoapis-io/mcp-simulate@0.5.2
+  - @cryptoapis-io/mcp-transactions-data@0.5.1
+  - @cryptoapis-io/mcp-utils@0.5.1
+
 ## 0.6.2
 
 ### Patch Changes

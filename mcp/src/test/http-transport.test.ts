@@ -30,7 +30,7 @@ function stop(child: ChildProcess): Promise<void> {
     });
 }
 
-test("http transport serves the same 60 tool names as stdio", { timeout: SPAWN_TEST_TIMEOUT_MS }, async (t) => {
+test("http transport serves the same 61 tool names as stdio", { timeout: SPAWN_TEST_TIMEOUT_MS }, async (t) => {
     const port = await getFreePort();
     const child = spawn(process.execPath, [
         CLI_PATH,

@@ -7,12 +7,12 @@
     "source": "github",
     "subfolder": "mcp"
   },
-  "version": "0.6.2",
+  "version": "0.7.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@cryptoapis-io/mcp",
-      "version": "0.6.2",
+      "version": "0.7.0",
       "transport": {
         "type": "stdio"
       },
@@ -23,6 +23,13 @@
           "format": "string",
           "isSecret": true,
           "name": "CRYPTOAPIS_API_KEY"
+        },
+        {
+          "description": "AML host base URL (default https://aml.cryptoapis.io); an invalid value stops the server at start-up",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false,
+          "name": "CRYPTOAPIS_AML_BASE_URL"
         }
       ]
     }
